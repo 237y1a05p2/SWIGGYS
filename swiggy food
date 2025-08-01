@@ -1,0 +1,27 @@
+# Mini Swiggy app
+
+menu = {
+    "Pizza": 200,
+    "Burger": 120,
+    "Curry": 180
+}
+
+print("🛵 Welcome to Swiggy!\nMenu:")
+for i, (item, price) in enumerate(menu.items(), 1):
+    print(f"{i}. {item} - ₹{price}")
+
+order = []
+while True:
+    choice = input("Select item number (or 'done'): ")
+    if choice.lower() == 'done': break
+    item = list(menu.items())[int(choice)-1]
+    order.append(item)
+
+if order:
+    print("\n🧾 Bill:")
+    total = sum(price for _, price in order)
+    for item, price in order:
+        print(f"- {item}: ₹{price}")
+    print(f"Total: ₹{total}")
+else:
+    print("No items ordered.")
